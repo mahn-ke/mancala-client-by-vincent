@@ -8,6 +8,7 @@ services:
       - APP=client
       - VITE_DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
       - VITE_SERVER_HOST=http://server:2567
+    restart: unless-stopped
   server:
     image: ghcr.io/vimaster/mancala:latest@sha256:5ef5e3cd1f18b2a786bd73795d3bdbd7a625e9eaeea43e625b8ac82018fafc67
     environment:
@@ -15,3 +16,4 @@ services:
       - JWT_SECRET=${JWT_SECRET}
       - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
       - DISCORD_CLIENT_SECRET=${DISCORD_CLIENT_SECRET}
+    restart: unless-stopped
